@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guide de Révision - Chargé de Production Audiovisuelle</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .section-content { max-height: 0; overflow: hidden; transition: max-height 0.4s ease-out; }
+        .section-content.expanded { max-height: 10000px; }
+        .checklist-item.checked span:last-child { text-decoration: line-through; opacity: 0.7; }
+        .quiz-option { transition: all 0.2s ease; cursor: pointer; }
+        .quiz-option.selected { border-color: #6366f1 !important; background-color: #eef2ff !important; }
+        .quiz-option.correct { border-color: #22c55e !important; background-color: #f0fdf4 !important; }
+        .quiz-option.incorrect { border-color: #ef4444 !important; background-color: #fef2f2 !important; }
+        .quiz-option:disabled { cursor: default; }
+        .dark { background-color: #111827; color: #f3f4f6; }
+        .dark .bg-white { background-color: #1f2937 !important; }
+        .dark .bg-gray-50 { background-color: #111827 !important; }
+        .dark .bg-gray-100 { background-color: #1f2937 !important; }
+        .dark .text-gray-600 { color: #9ca3af !important; }
+        .dark .text-gray-700 { color: #e5e7eb !important; }
+        .dark .text-gray-800 { color: #f3f4f6 !important; }
+        .dark .border-gray-200 { border-color: #374151 !important; }
+        .dark .border-gray-300 { border-color: #4b5563 !important; }
+        .dark .bg-indigo-50 { background-color: #1e1b4b !important; }
+        .dark .bg-blue-50 { background-color: #172554 !important; }
+        .dark .bg-green-50 { background-color: #14532d !important; }
+        .dark .bg-amber-50 { background-color: #451a03 !important; }
+        .dark .bg-red-50 { background-color: #450a0a !important; }
+        .dark .bg-purple-50 { background-color: #3b0764 !important; }
+        .dark .bg-rose-50 { background-color: #4c0519 !important; }
+        .dark .bg-teal-50 { background-color: #134e4a !important; }
+        .dark .bg-cyan-50 { background-color: #083344 !important; }
+        .dark .bg-violet-50 { background-color: #2e1065 !important; }
+        .dark .bg-slate-50 { background-color: #1e293b !important; }
+        .dark .bg-emerald-50 { background-color: #022c22 !important; }
+        .dark .bg-sky-50 { background-color: #082f49 !important; }
+        .dark .bg-orange-50 { background-color: #431407 !important; }
+        .dark pre { background-color: #1f2937 !important; color: #e5e7eb !important; }
+        .dark code { background-color: #374151 !important; }
+        .dark table th { color: #e5e7eb !important; }
+        .dark table td { color: #9ca3af !important; }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <div id="app" class="max-w-lg mx-auto bg-white min-h-screen shadow-xl"></div>
+    
+    <script>
+        // Content data
+        const sectionContent = {
+            metier: {
+                intro: `<div class="space-y-4">
+                    <div class="bg-gradient-to-r from-blue-50 to-indigo-50 p-4 rounded-xl">
+                        <h4 class="font-bold text-blue-700 mb-3 flex items-center gap-2">
+                            🎯 3 missions principales
+                        </h4>
+                        <div class="grid gap-3">
+                            <div class="bg-white p-3 rounded-lg shadow-sm">
+                                <span class="font-semibold text-purple-600">1. Gestion humaine</span>
+                                <p class="text-sm text-gray-600 mt-1">Coordonner l'équipe, gérer les contrats, veiller à la bonne entente.</p>
+                            </div>
+                            <div class="bg-white p-3 rounded-lg shadow-sm">
+                                <span class="font-semibold text-green-600">2. Gestion du temps</span>
+                                <p class="text-sm text-gray-600 mt-1">Établir et suivre les plannings, anticiper les retards.</p>
+                            </div>
+                            <div class="bg-white p-3 rounded-lg shadow-sm">
+                                <span class="font-semibold text-orange-600">3. Gestion de l'argent</span>
+                                <p class="text-sm text-gray-600 mt-1">Préparer le budget, suivre les dépenses, trouver des solutions économiques.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-50 p-4 rounded-xl">
+                        <h4 class="font-bold text-gray-700 mb-3 flex items-center gap-2">
+                            👥 Place dans la hiérarchie
+                        </h4>
+                        <div class="bg-white p-4 rounded-lg font-mono text-sm overflow-x-auto">
+                            <pre class="text-gray-700">          PRODUCTEUR
+              │
+      ┌───────┴───────┐
+      │               │
+RÉALISATEUR    DIRECTEUR DE
+              PRODUCTION
+      │               │
+1er ASSISTANT   CHARGÉ DE
+              PRODUCTION
+      │               │
+   ÉQUIPE        ASSISTANT DE
+   ARTISTIQUE    PRODUCTION
+   & TECHNIQUE</pre>
+                        </div>
+                        <p class="text-sm text-gray-600 mt-3">
+                            <strong>Explication :</strong> Le chargé de production reçoit ses directives du directeur de production. Il travaille en binôme avec le 1er assistant réalisateur pour la coordination quotidienne.
+                        </p>
+                    </div>
+                </div>`
+            },
+            documents: {
+                intro: `<div class="space-y-4">
+                    <div class="bg-gradient-to-r from-emerald-50 to-teal-50 p-4 rounded-xl">
+                        <h4 class="font-bold text-emerald-700 mb-3">Les trois familles de documents</h4>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm">
+                                <thead>
+                                    <tr class="border-b border-emerald-200">
+                                        <th class="text-left py-2 px-2">Famille</th>
+                                        <th class="text-left py-2 px-2">Rôle</th>
+                                        <th class="text-left py-2 px-2">Exemples</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="text-gray-600">
+                                    <tr class="border-b border-emerald-100">
+                                        <td class="py-2 px-2 font-medium text-red-600">Contrats</td>
+                                        <td class="py-2 px-2">Engagent juridiquement</td>
+                                        <td class="py-2 px-2">Contrats, cessions de droits</td>
+                                    </tr>
+                                    <tr class="border-b border-emerald-100">
+                                        <td class="py-2 px-2 font-medium text-blue-600">Feuilles de route</td>
+                                        <td class="py-2 px-2">Organisent et guident</td>
+                                        <td class="py-2 px-2">Dépouillement, plan de travail</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2 px-2 font-medium text-green-600">Suivi</td>
+                                        <td class="py-2 px-2">Tracent les actions</td>
+                                        <td class="py-2 px-2">Feuilles de présence, factures</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="bg-blue-50 p-4 rounded-xl">
+                        <h4 class="font-bold text-blue-700 mb-3">📋 Processus : du scénario à la feuille de service</h4>
+                        <div class="flex items-center justify-center gap-2 flex-wrap">
+                            <div class="bg-white px-4 py-2 rounded-lg shadow-sm text-center">
+                                <span class="block font-bold text-purple-600">1. Dépouillement</span>
+                                <span class="text-xs text-gray-500">Liste des besoins</span>
+                            </div>
+                            <span class="text-gray-400">→</span>
+                            <div class="bg-white px-4 py-2 rounded-lg shadow-sm text-center">
+                                <span class="block font-bold text-blue-600">2. Plan de travail</span>
+                                <span class="text-xs text-gray-500">Planning global</span>
+                            </div>
+                            <span class="text-gray-400">→</span>
+                            <div class="bg-white px-4 py-2 rounded-lg shadow-sm text-center">
+                                <span class="block font-bold text-green-600">3. Feuille de service</span>
+                                <span class="text-xs text-gray-500">Programme détaillé</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-amber-50 p-4 rounded-xl border-l-4 border-amber-400">
+                        <h4 class="font-bold text-amber-700 mb-2">💡 Astuce pro</h4>
+                        <p class="text-sm text-gray-700">
+                            Un document bien nommé évite les confusions. Utilisez toujours la date et la version :<br/>
+                            <code class="bg-amber-100 px-2 py-1 rounded mt-1 inline-block">
+                                2024-05-10_FeuilleService_J3_V2.pdf
+                            </code>
+                        </p>
+                    </div>
+                </div>`
+            },
+            financements: {
+                intro: `<div class="space-y-4">
+                    <div class="bg-gradient-to-r from-amber-50 to-yellow-50 p-4 rounded-xl">
+                        <h4 class="font-bold text-amber-700 mb-3">Les cinq grandes sources</h4>
+                        <div class="grid gap-2">
+                            <div class="flex items-center gap-3 bg-white p-3 rounded-lg">
+                                <span class="w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm bg-red-100 text-red-700">1</span>
+                                <div>
+                                    <span class="font-semibold block">Apport du producteur</span>
+                                    <span class="text-sm text-gray-500">Fonds propres, avances</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3 bg-white p-3 rounded-lg">
+                                <span class="w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm bg-blue-100 text-blue-700">2</span>
+                                <div>
+                                    <span class="font-semibold block">Aides publiques</span>
+                                    <span class="text-sm text-gray-500">CNC (avance sur recettes, aides automatiques), régions</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3 bg-white p-3 rounded-lg">
+                                <span class="w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm bg-green-100 text-green-700">3</span>
+                                <div>
+                                    <span class="font-semibold block">Pré-achats des diffuseurs</span>
+                                    <span class="text-sm text-gray-500">Chaînes de TV, plateformes de streaming</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3 bg-white p-3 rounded-lg">
+                                <span class="w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm bg-purple-100 text-purple-700">4</span>
+                                <div>
+                                    <span class="font-semibold block">Co-productions internationales</span>
+                                    <span class="text-sm text-gray-500">Partenariats étrangers</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3 bg-white p-3 rounded-lg">
+                                <span class="w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm bg-orange-100 text-orange-700">5</span>
+                                <div>
+                                    <span class="font-semibold block">Financements alternatifs</span>
+                                    <span class="text-sm text-gray-500">Mécénat, crowdfunding</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-indigo-50 p-4 rounded-xl">
+                        <h4 class="font-bold text-indigo-700 mb-3">📖 Avance sur recettes vs Aides automatiques</h4>
+                        <div class="space-y-3">
+                            <div class="bg-white p-3 rounded-lg">
+                                <span class="font-bold text-blue-600 block mb-1">Avance sur recettes</span>
+                                <p class="text-sm text-gray-600">
+                                    Somme donnée <strong>avant</strong> la sortie du film par le CNC. Remboursée uniquement si le film fait des recettes. 
+                                    C'est un « prêt » conditionné au succès, attribué sur dossier après sélection.
+                                </p>
+                            </div>
+                            <div class="bg-white p-3 rounded-lg">
+                                <span class="font-bold text-green-600 block mb-1">Aides automatiques</span>
+                                <p class="text-sm text-gray-600">
+                                    Accordées aux producteurs ayant déjà réalisé des films à succès. Calculées en fonction des résultats précédents 
+                                    (entrées, ventes). C'est une « récompense » pour financer les prochains projets.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-100 p-4 rounded-xl text-center">
+                        <p class="text-gray-700">
+                            <strong>Point clé :</strong> Un film est rarement financé par une seule source → c'est un <span class="text-purple-600 font-bold">patchwork</span>.
+                        </p>
+                    </div>
+                </div>`
+            },
+            budget: {
+                intro: `<div class="space-y-4">
+                    <div class="bg-gradient-to-r from-rose-50 to-pink-50 p-4 rounded-xl">
+                        <h4 class="font-bold text-rose-700 mb-3">Les quatre phases budgétaires</h4>
+                        <div class="space-y-2">
+                            <div class="bg-white p-3 rounded-lg">
+                                <div class="flex justify-between items-center mb-1">
+                                    <span class="font-semibold">Préproduction</span>
+                                    <span class="text-rose-600 font-bold">10-15%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-2 mb-2">
+                                    <div class="bg-purple-500 h-2 rounded-full" style="width: 12%"></div>
+                                </div>
+                                <p class="text-xs text-gray-500">Développement, repérages, casting, assurances</p>
+                            </div>
+                            <div class="bg-white p-3 rounded-lg">
+                                <div class="flex justify-between items-center mb-1">
+                                    <span class="font-semibold">Production (tournage)</span>
+                                    <span class="text-rose-600 font-bold">50-60%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-2 mb-2">
+                                    <div class="bg-blue-500 h-2 rounded-full" style="width: 55%"></div>
+                                </div>
+                                <p class="text-xs text-gray-500">Salaires, locations, logistique</p>
+                            </div>
+                            <div class="bg-white p-3 rounded-lg">
+                                <div class="flex justify-between items-center mb-1">
+                                    <span class="font-semibold">Postproduction</span>
+                                    <span class="text-rose-600 font-bold">20-25%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-2 mb-2">
+                                    <div class="bg-green-500 h-2 rounded-full" style="width: 22%"></div>
+                                </div>
+                                <p class="text-xs text-gray-500">Montage, étalonnage, mixage, VFX</p>
+                            </div>
+                            <div class="bg-white p-3 rounded-lg">
+                                <div class="flex justify-between items-center mb-1">
+                                    <span class="font-semibold">Distribution / marketing</span>
+                                    <span class="text-rose-600 font-bold">10-15%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-2 mb-2">
+                                    <div class="bg-orange-500 h-2 rounded-full" style="width: 12%"></div>
+                                </div>
+                                <p class="text-xs text-gray-500">Bande-annonce, affiches, festivals</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-red-50 p-4 rounded-xl border-2 border-red-300">
+                        <h4 class="font-bold text-red-700 mb-2">⚠️ Règle d'or : le fonds d'imprévus</h4>
+                        <p class="text-gray-700">
+                            Prévoyez toujours <strong class="text-red-600">10 à 15 % du budget total</strong> pour les aléas 
+                            (météo, panne, maladie). C'est une sécurité indispensable !
+                        </p>
+                    </div>
+
+                    <div class="bg-blue-50 p-4 rounded-xl">
+                        <h4 class="font-bold text-blue-700 mb-2">🧮 Exercice</h4>
+                        <p class="text-gray-700 mb-2">Budget total : <strong>50 000 €</strong></p>
+                        <p class="text-sm text-gray-600">Proposez une répartition cohérente entre les quatre phases.</p>
+                        <div class="mt-3 bg-white p-3 rounded-lg text-sm">
+                            <p class="text-gray-600">Exemple de réponse :</p>
+                            <ul class="text-gray-700 space-y-1 mt-2">
+                                <li>• Préproduction : 6 000 € (12%)</li>
+                                <li>• Production : 27 500 € (55%)</li>
+                                <li>• Postproduction : 11 000 € (22%)</li>
+                                <li>• Distribution : 5 500 € (11%)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>`
+            },
+            preproduction: {
+                intro: `<div class="space-y-4">
+                    <div class="bg-gradient-to-r from-cyan-50 to-sky-50 p-4 rounded-xl">
+                        <h4 class="font-bold text-cyan-700 mb-3">Les trois phases</h4>
+                        
+                        <div class="space-y-3">
+                            <div class="bg-white p-4 rounded-lg border-l-4 border-purple-500">
+                                <h5 class="font-bold text-purple-600 mb-2">1. Analyse et chiffrage</h5>
+                                <ul class="text-sm text-gray-600 space-y-1">
+                                    <li>• Dépouillement technique</li>
+                                    <li>• Première version du budget (devis prévisionnel)</li>
+                                    <li>• Ébauche du plan de travail</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="bg-white p-4 rounded-lg border-l-4 border-blue-500">
+                                <h5 class="font-bold text-blue-600 mb-2">2. Préparation et contractualisation</h5>
+                                <ul class="text-sm text-gray-600 space-y-1">
+                                    <li>• Recherche et réservation des lieux</li>
+                                    <li>• Obtention des autorisations</li>
+                                    <li>• Négociation et signature des contrats</li>
+                                    <li>• Organisation logistique</li>
+                                    <li>• Souscription des assurances</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="bg-white p-4 rounded-lg border-l-4 border-green-500">
+                                <h5 class="font-bold text-green-600 mb-2">3. Pré-mobilisation et lancement</h5>
+                                <ul class="text-sm text-gray-600 space-y-1">
+                                    <li>• Distribution du plan de travail définitif</li>
+                                    <li>• Organisation des réunions techniques</li>
+                                    <li>• Préparation de la régie</li>
+                                    <li>• Avance de trésorerie</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-amber-50 p-4 rounded-xl">
+                        <h4 class="font-bold text-amber-700 mb-2">⭐ Les qualités indispensables</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-amber-100 text-amber-700 px-3 py-1 rounded-full text-sm">Rigueur</span>
+                            <span class="bg-amber-100 text-amber-700 px-3 py-1 rounded-full text-sm">Organisation</span>
+                            <span class="bg-amber-100 text-amber-700 px-3 py-1 rounded-full text-sm">Communication claire</span>
+                            <span class="bg-amber-100 text-amber-700 px-3 py-1 rounded-full text-sm">Anticipation (plan B)</span>
+                            <span class="bg-amber-100 text-amber-700 px-3 py-1 rounded-full text-sm">Résistance au stress</span>
+                        </div>
+                    </div>
+                </div>`
+            },
+            hierarchie: {
+                intro: `<div class="space-y-4">
+                    <div class="bg-gradient-to-r from-violet-50 to-purple-50 p-4 rounded-xl">
+                        <h4 class="font-bold text-violet-700 mb-3">À qui s'adresser ?</h4>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm">
+                                <thead>
+                                    <tr class="border-b border-violet-200">
+                                        <th class="text-left py-2 px-2">Situation</th>
+                                        <th class="text-left py-2 px-2">Interlocuteur</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="text-gray-600">
+                                    <tr class="border-b border-violet-100">
+                                        <td class="py-2 px-2">Acteur en retard</td>
+                                        <td class="py-2 px-2 font-medium text-blue-600">1er assistant réalisateur</td>
+                                    </tr>
+                                    <tr class="border-b border-violet-100">
+                                        <td class="py-2 px-2">Problème de matériel image</td>
+                                        <td class="py-2 px-2 font-medium text-green-600">Chef opérateur</td>
+                                    </tr>
+                                    <tr class="border-b border-violet-100">
+                                        <td class="py-2 px-2">Conflit entre techniciens</td>
+                                        <td class="py-2 px-2 font-medium text-purple-600">Chef commun / 1er assistant</td>
+                                    </tr>
+                                    <tr class="border-b border-violet-100">
+                                        <td class="py-2 px-2">Dépense imprévue</td>
+                                        <td class="py-2 px-2 font-medium text-red-600">Directeur de production</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2 px-2">Modification artistique</td>
+                                        <td class="py-2 px-2 font-medium text-amber-600">Réalisateur</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="bg-red-50 p-4 rounded-xl">
+                        <h4 class="font-bold text-red-700 mb-2">🚨 Principes de communication</h4>
+                        <ul class="text-sm text-gray-700 space-y-2">
+                            <li class="flex items-start gap-2">
+                                <span class="text-red-500 font-bold">✗</span>
+                                <span><strong>Ne pas passer au-dessus</strong> de son supérieur direct (sauf urgence absolue)</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-green-500 font-bold">✓</span>
+                                <span><strong>Informer par la chaîne</strong> : problème → chef de poste → 1er assistant → etc.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-green-500 font-bold">✓</span>
+                                <span><strong>Distinguer urgence et importance</strong> pour prioriser</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>`
+            },
+            outils: {
+                intro: `<div class="space-y-4">
+                    <div class="bg-gradient-to-r from-teal-50 to-emerald-50 p-4 rounded-xl">
+                        <h4 class="font-bold text-teal-700 mb-3">Bien choisir son outil</h4>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm">
+                                <thead>
+                                    <tr class="border-b border-teal-200">
+                                        <th class="text-left py-2 px-2">Besoin</th>
+                                        <th class="text-left py-2 px-2">Outils</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="text-gray-600">
+                                    <tr class="border-b border-teal-100">
+                                        <td class="py-2 px-2">Communication équipe</td>
+                                        <td class="py-2 px-2">Slack, Teams, WhatsApp pro</td>
+                                    </tr>
+                                    <tr class="border-b border-teal-100">
+                                        <td class="py-2 px-2">Fichiers &lt; 50 Mo</td>
+                                        <td class="py-2 px-2">Google Drive, Dropbox</td>
+                                    </tr>
+                                    <tr class="border-b border-teal-100">
+                                        <td class="py-2 px-2">Fichiers &lt; 2 Go</td>
+                                        <td class="py-2 px-2">WeTransfer (7 jours)</td>
+                                    </tr>
+                                    <tr class="border-b border-teal-100">
+                                        <td class="py-2 px-2">Fichiers &lt; 50 Go</td>
+                                        <td class="py-2 px-2">SwissTransfer</td>
+                                    </tr>
+                                    <tr class="border-b border-teal-100">
+                                        <td class="py-2 px-2">Validation vidéo</td>
+                                        <td class="py-2 px-2">Frame.io, Vimeo pro</td>
+                                    </tr>
+                                    <tr class="border-b border-teal-100">
+                                        <td class="py-2 px-2">Planning partagé</td>
+                                        <td class="py-2 px-2">Google Agenda, Trello</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2 px-2">Signature électronique</td>
+                                        <td class="py-2 px-2">Docusign, Yousign</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="bg-amber-50 p-4 rounded-xl border-l-4 border-amber-400">
+                        <h4 class="font-bold text-amber-700 mb-2">📁 Bonnes pratiques de nommage</h4>
+                        <p class="text-sm text-gray-700 mb-2">
+                            Format : <code class="bg-amber-100 px-2 py-0.5 rounded">AAAA-MM-JJ_Projet_Description_V#.ext</code>
+                        </p>
+                        <p class="text-sm text-gray-600">
+                            Exemple : <code class="bg-gray-100 px-2 py-0.5 rounded">2025-03-15_LaRencontre_FeuilleService_J1_V2.pdf</code>
+                        </p>
+                    </div>
+                </div>`
+            },
+            organisation: {
+                intro: `<div class="space-y-4">
+                    <div class="bg-gradient-to-r from-slate-50 to-gray-50 p-4 rounded-xl">
+                        <h4 class="font-bold text-slate-700 mb-3">Arborescence type</h4>
+                        <div class="bg-white p-3 rounded-lg font-mono text-xs overflow-x-auto">
+                            <pre class="text-gray-700">📁 01_ADMIN
+   ├── Contrats
+   ├── Assurances
+   └── Autorisations
+📁 02_PREPROD
+   ├── Scenario (avec versions)
+   ├── Reperages (photos, vidéos)
+   └── Dossier artistique
+📁 03_PRODUCTION
+   ├── Plannings
+   ├── Feuilles de service
+   └── Logistique
+📁 04_BUDGET
+   ├── Devis
+   ├── Factures
+   └── Suivi
+📁 05_RUSHES
+   ├── Jour1_AAAA-MM-JJ
+   └── Jour2_AAAA-MM-JJ
+📁 06_POSTPROD
+   ├── Montage_projets
+   └── Exports_versions</pre>
+                        </div>
+                    </div>
+
+                    <div class="bg-green-50 p-4 rounded-xl">
+                        <h4 class="font-bold text-green-700 mb-2">✅ Règles d'or</h4>
+                        <ul class="text-sm text-gray-700 space-y-2">
+                            <li class="flex items-start gap-2">
+                                <span class="text-green-500 font-bold">1.</span>
+                                <span><strong>Un seul endroit</strong> pour chaque fichier (pas de doublons)</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-green-500 font-bold">2.</span>
+                                <span><strong>Des noms explicites</strong> (évitez « Nouveau dossier », « à trier »)</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-green-500 font-bold">3.</span>
+                                <span><strong>Des sous-dossiers</strong> pour éviter les listes interminables</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-green-500 font-bold">4.</span>
+                                <span><strong>Nettoyage régulier</strong> : supprimez les anciennes versions</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>`
+            }
+        };
+
+        const sections = [
+            { id: 'metier', title: '1. Le métier de chargé de production', icon: '💼',
+              quiz: [
+                { id: 'q1', question: 'Quelles sont les trois grandes responsabilités d\'un chargé de production ?',
+                  options: ['Création, Direction, Promotion', 'Gestion humaine, Gestion du temps, Gestion de l\'argent', 'Scénario, Casting, Distribution'],
+                  correctAnswer: 1, explanation: 'Le chargé de production a trois missions principales : la gestion humaine (équipe, contrats), la gestion du temps (plannings) et la gestion de l\'argent (budget, dépenses).' },
+                { id: 'q2', question: 'À qui le chargé de production rend-il compte directement ?',
+                  options: ['Au producteur', 'Au réalisateur', 'Au directeur de production'],
+                  correctAnswer: 2, explanation: 'Le supérieur direct du chargé de production est le directeur de production.' },
+                { id: 'q3', question: 'Donnez un exemple de tâche relevant de la gestion humaine.',
+                  options: ['Établir un planning', 'Coordonner l\'équipe', 'Préparer le budget'],
+                  correctAnswer: 1, explanation: 'La coordination de l\'équipe fait partie de la gestion humaine, tout comme la gestion des contrats et la veille à la bonne entente.' }
+              ]
+            },
+            { id: 'documents', title: '2. Les documents de production', icon: '📄',
+              quiz: [
+                { id: 'q1', question: 'Citez trois documents qui appartiennent à la famille « feuilles de route ».',
+                  options: ['Dépouillement, Plan de travail, Feuille de service', 'Contrats, Factures, Notes de frais', 'Autorisations, Assurances, Cessions de droits'],
+                  correctAnswer: 0, explanation: 'Les feuilles de route organisent et guident l\'action : dépouillement, plan de travail et feuille de service en font partie.' },
+                { id: 'q2', question: 'À quel moment utilise-t-on le dépouillement ?',
+                  options: ['Après le tournage', 'Au début, pour lister tous les besoins', 'Pour suivre les dépenses'],
+                  correctAnswer: 1, explanation: 'Le dépouillement est réalisé au début du processus pour lister tous les besoins (décors, personnages, accessoires...) à partir du scénario.' },
+                { id: 'q3', question: 'Quelle est la différence entre un plan de travail et une feuille de service ?',
+                  options: ['Aucune différence', 'Le plan de travail est global, la feuille de service est détaillée pour une journée', 'La feuille de service vient avant le plan de travail'],
+                  correctAnswer: 1, explanation: 'Le plan de travail est un planning global du tournage (quel jour, quelle scène), tandis que la feuille de service est le programme détaillé d\'une journée spécifique.' }
+              ]
+            },
+            { id: 'financements', title: '3. Les financements', icon: '💰',
+              quiz: [
+                { id: 'q1', question: 'Qu\'est-ce que le CNC ?',
+                  options: ['Un réalisateur célèbre', 'Un organisme qui accorde des aides au cinéma', 'Une société de production'],
+                  correctAnswer: 1, explanation: 'Le CNC (Centre National du Cinéma) est l\'organisme français qui accorde des aides au cinéma et à l\'audiovisuel.' },
+                { id: 'q2', question: 'Pourquoi une région finance-t-elle un tournage ?',
+                  options: ['Pour contrôler le scénario', 'Pour des retombées économiques et touristiques', 'Pour former les acteurs locaux'],
+                  correctAnswer: 1, explanation: 'Les régions financent les tournages pour les retombées économiques locales et touristiques.' },
+                { id: 'q3', question: 'Qu\'appelle-t-on « pré-achat » ?',
+                  options: ['L\'achat de matériel avant le tournage', 'L\'engagement d\'un diffuseur à acheter le film avant sa réalisation', 'Une avance sur recettes'],
+                  correctAnswer: 1, explanation: 'Le pré-achat est l\'engagement d\'un diffuseur à acheter les droits de diffusion avant la réalisation.' }
+              ]
+            },
+            { id: 'budget', title: '4. Le budget', icon: '🎯',
+              quiz: [
+                { id: 'q1', question: 'Quel pourcentage du budget est généralement consacré au tournage ?',
+                  options: ['10-15%', '50-60%', '20-25%'],
+                  correctAnswer: 1, explanation: 'La phase de production (tournage) représente généralement 50-60% du budget total.' },
+                { id: 'q2', question: 'Quel est le pourcentage conseillé pour les imprévus ?',
+                  options: ['5%', '10-15%', '25%'],
+                  correctAnswer: 1, explanation: 'Il est recommandé de prévoir 10 à 15% du budget total pour les imprévus.' }
+              ]
+            },
+            { id: 'preproduction', title: '5. La pré-production', icon: '📅',
+              quiz: [
+                { id: 'q1', question: 'Quelle est la première tâche à réaliser dès que le scénario est validé ?',
+                  options: ['Réserver les lieux de tournage', 'Le dépouillement technique', 'Signer les contrats'],
+                  correctAnswer: 1, explanation: 'La première tâche est le dépouillement technique qui liste tous les besoins à partir du scénario.' },
+                { id: 'q2', question: 'Pourquoi est-il crucial d\'obtenir les autorisations de tournage longtemps à l\'avance ?',
+                  options: ['Pour économiser de l\'argent', 'Pour éviter les refus ou retards qui bloqueraient le tournage', 'Pour avoir le choix des décors'],
+                  correctAnswer: 1, explanation: 'Les autorisations peuvent prendre du temps. Les demander à l\'avance permet d\'anticiper et trouver des alternatives.' },
+                { id: 'q3', question: 'Citez trois éléments à préparer dans la « régie » avant le premier jour de tournage.',
+                  options: ['Scénario, maquillage, costumes', 'Bureau de production, matériel admin, avance de trésorerie', 'Caméras, lumières, micros'],
+                  correctAnswer: 1, explanation: 'La régie doit être prête avec le matériel administratif, l\'avance de trésorerie et tout le nécessaire pour gérer le tournage.' }
+              ]
+            },
+            { id: 'hierarchie', title: '6. Hiérarchie et communication', icon: '👥',
+              quiz: [
+                { id: 'q1', question: 'Vrai ou faux : le réalisateur donne des ordres au directeur de production.',
+                  options: ['Vrai', 'Faux'],
+                  correctAnswer: 1, explanation: 'Faux ! Le réalisateur et le directeur de production sont tous deux sous l\'autorité du producteur.' },
+                { id: 'q2', question: 'Le traiteur vous prévient d\'un retard de livraison. Qui contactez-vous en premier ?',
+                  options: ['Le directeur de production', 'Le 1er assistant réalisateur', 'Le réalisateur'],
+                  correctAnswer: 1, explanation: 'Le 1er assistant réalisateur gère la coordination quotidienne et doit être informé en premier.' }
+              ]
+            },
+            { id: 'outils', title: '7. Les outils numériques', icon: '📱',
+              quiz: [
+                { id: 'q1', question: 'Vous devez envoyer un dossier de 3,5 Go à un partenaire étranger. Quel outil choisissez-vous ?',
+                  options: ['WeTransfer', 'SwissTransfer', 'Email'],
+                  correctAnswer: 1, explanation: 'SwissTransfer est idéal pour les fichiers de taille moyenne (jusqu\'à 50 Go), gratuit et sécurisé.' },
+                { id: 'q2', question: 'Comment nommeriez-vous la troisième version du budget, révisée le 20 avril 2025 ?',
+                  options: ['Budget_v3_20-04-2025.xlsx', '2025-04-20_Projet_Budget_V3.xlsx', 'Budget_20avril_v3.xlsx'],
+                  correctAnswer: 1, explanation: 'Le format recommandé est AAAA-MM-JJ_Projet_Description_V#.extension.' },
+                { id: 'q3', question: 'Quel outil permet au réalisateur de faire des annotations directement sur la timeline d\'une vidéo ?',
+                  options: ['Google Drive', 'Frame.io ou Vimeo pro', 'WeTransfer'],
+                  correctAnswer: 1, explanation: 'Frame.io et Vimeo (version pro) permettent de commenter directement sur l\'image et la timeline.' }
+              ]
+            },
+            { id: 'organisation', title: '8. Organiser ses fichiers', icon: '📁',
+              quiz: [
+                { id: 'q1', question: 'Dans quel dossier classez-vous un contrat d\'acteur ?',
+                  options: ['02_PREPROD', '01_ADMIN/Contrats', '03_PRODUCTION'],
+                  correctAnswer: 1, explanation: 'Les contrats sont des documents administratifs qui engagent juridiquement. Ils doivent être classés dans 01_ADMIN/Contrats.' },
+                { id: 'q2', question: 'Dans quel dossier classez-vous les rushes du jour 1 ?',
+                  options: ['03_PRODUCTION', '05_RUSHES/Jour1_AAAA-MM-JJ', '06_POSTPROD'],
+                  correctAnswer: 1, explanation: 'Les rushes sont classés dans 05_RUSHES, organisés par jour de tournage avec la date au format AAAA-MM-JJ.' }
+              ]
+            }
+        ];
+
+        const checklistItems = [
+            "Je connais les trois missions principales du chargé de production.",
+            "Je sais situer le chargé de production dans la hiérarchie (schéma).",
+            "Je distingue les trois familles de documents et peux donner des exemples.",
+            "Je comprends le processus du dépouillement à la feuille de service.",
+            "Je connais les cinq grandes sources de financement.",
+            "Je sais expliquer simplement ce qu'est une avance sur recettes et une aide automatique.",
+            "Je sais répartir un budget entre les quatre phases.",
+            "Je connais le pourcentage conseillé pour les imprévus.",
+            "Je peux lister les étapes concrètes de la pré-production.",
+            "Je maîtrise les règles de communication hiérarchique.",
+            "Je sais choisir l'outil numérique adapté à chaque situation.",
+            "Je connais les bonnes pratiques de nommage et d'arborescence.",
+            "Je suis capable de créer un plan de classement pour un projet."
+        ];
+
+        // State
+        let state = {
+            expandedSections: [],
+            quizAnswers: {},
+            showQuizResults: {},
+            checklist: JSON.parse(localStorage.getItem('revision-checklist') || '[]'),
+            quizScores: JSON.parse(localStorage.getItem('revision-quizScores') || '{}'),
+            activeTab: 'content',
+            darkMode: JSON.parse(localStorage.getItem('revision-darkMode') || 'false')
+        };
+
+        function saveState() {
+            localStorage.setItem('revision-checklist', JSON.stringify(state.checklist));
+            localStorage.setItem('revision-quizScores', JSON.stringify(state.quizScores));
+            localStorage.setItem('revision-darkMode', JSON.stringify(state.darkMode));
+        }
+
+        function toggleSection(id) {
+            const idx = state.expandedSections.indexOf(id);
+            if (idx > -1) {
+                state.expandedSections.splice(idx, 1);
+            } else {
+                state.expandedSections.push(id);
+            }
+            render();
+        }
+
+        function handleQuizAnswer(sectionId, questionId, answerIndex) {
+            state.quizAnswers[sectionId + '-' + questionId] = answerIndex;
+            render();
+        }
+
+        // CORRECTION: Pass only section ID, get questions from the sections array
+        function checkQuiz(sectionId) {
+            // Find the section and its quiz questions
+            const section = sections.find(s => s.id === sectionId);
+            if (!section || !section.quiz) return;
+            
+            let correct = 0;
+            section.quiz.forEach(q => {
+                if (state.quizAnswers[sectionId + '-' + q.id] === q.correctAnswer) {
+                    correct++;
+                }
+            });
+            state.showQuizResults[sectionId] = { correct, total: section.quiz.length };
+            state.quizScores[sectionId] = { correct, total: section.quiz.length };
+            saveState();
+            render();
+        }
+
+        function toggleChecklistItem(item) {
+            const idx = state.checklist.indexOf(item);
+            if (idx > -1) {
+                state.checklist.splice(idx, 1);
+            } else {
+                state.checklist.push(item);
+            }
+            saveState();
+            render();
+        }
+
+        function toggleDarkMode() {
+            state.darkMode = !state.darkMode;
+            saveState();
+            render();
+        }
+
+        function resetProgress() {
+            if (confirm('Êtes-vous sûr de vouloir réinitialiser votre progression ?')) {
+                state.checklist = [];
+                state.quizAnswers = {};
+                state.showQuizResults = {};
+                state.quizScores = {};
+                saveState();
+                render();
+            }
+        }
+
+        function render() {
+            // Apply dark mode
+            if (state.darkMode) {
+                document.body.classList.add('dark');
+            } else {
+                document.body.classList.remove('dark');
+            }
+
+            const progressPercentage = Math.round((state.checklist.length / checklistItems.length) * 100);
+            const totalQuestions = sections.reduce((acc, s) => acc + (s.quiz?.length || 0), 0);
+            const totalCorrect = Object.values(state.quizScores).reduce((acc, r) => acc + r.correct, 0);
+            const completedQuizzes = Object.keys(state.quizScores).length;
+
+            const app = document.getElementById('app');
+            app.innerHTML = `
+                <div class="${state.darkMode ? 'dark bg-gray-900' : 'bg-white'} min-h-screen">
+                    <!-- Header -->
+                    <div class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white p-6 sticky top-0 z-20">
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <h1 class="text-xl font-bold mb-1">Guide de Révision</h1>
+                                <p class="text-indigo-200 text-sm">Chargé de Production Audiovisuelle</p>
+                            </div>
+                            <button onclick="toggleDarkMode()" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 transition" title="${state.darkMode ? 'Mode clair' : 'Mode sombre'}">
+                                ${state.darkMode ? '☀️' : '🌙'}
+                            </button>
+                        </div>
+                        
+                        <!-- Progress bar -->
+                        <div class="bg-white/20 rounded-full h-3 overflow-hidden">
+                            <div class="bg-white rounded-full h-3 transition-all duration-500" style="width: ${progressPercentage}%"></div>
+                        </div>
+                        <p class="text-xs text-indigo-200 mt-2">
+                            ${state.checklist.length}/${checklistItems.length} compétences validées (${progressPercentage}%)
+                        </p>
+                    </div>
+
+                    <!-- Tabs -->
+                    <div class="flex border-b border-gray-200 ${state.darkMode ? 'bg-gray-800 border-gray-700' : 'bg-gray-50'} sticky top-[140px] z-10">
+                        <button onclick="state.activeTab='content'; render();" 
+                            class="flex-1 py-3 text-sm font-medium transition flex items-center justify-center gap-2
+                            ${state.activeTab === 'content' 
+                                ? 'text-indigo-600 border-b-2 border-indigo-600 ' + (state.darkMode ? 'bg-gray-900 text-indigo-400 border-indigo-400' : 'bg-white') 
+                                : 'text-gray-500 hover:text-gray-700'}">
+                            📚 Contenu
+                        </button>
+                        <button onclick="state.activeTab='checklist'; render();" 
+                            class="flex-1 py-3 text-sm font-medium transition flex items-center justify-center gap-2
+                            ${state.activeTab === 'checklist' 
+                                ? 'text-indigo-600 border-b-2 border-indigo-600 ' + (state.darkMode ? 'bg-gray-900 text-indigo-400 border-indigo-400' : 'bg-white') 
+                                : 'text-gray-500 hover:text-gray-700'}">
+                            ✅ Checklist
+                        </button>
+                        <button onclick="state.activeTab='stats'; render();" 
+                            class="flex-1 py-3 text-sm font-medium transition flex items-center justify-center gap-2
+                            ${state.activeTab === 'stats' 
+                                ? 'text-indigo-600 border-b-2 border-indigo-600 ' + (state.darkMode ? 'bg-gray-900 text-indigo-400 border-indigo-400' : 'bg-white') 
+                                : 'text-gray-500 hover:text-gray-700'}">
+                            📊 Stats
+                        </button>
+                    </div>
+
+                    <!-- Content -->
+                    <div class="p-4 ${state.darkMode ? 'bg-gray-900' : 'bg-white'}">
+                        ${state.activeTab === 'content' ? renderContent() : ''}
+                        ${state.activeTab === 'checklist' ? renderChecklist() : ''}
+                        ${state.activeTab === 'stats' ? renderStats() : ''}
+                    </div>
+
+                    <!-- Footer -->
+                    <div class="p-4 text-center text-xs text-gray-400 border-t border-gray-200 ${state.darkMode ? 'bg-gray-900 border-gray-800' : ''}">
+                        Guide de révision • Formation Chargé de Production Audiovisuelle
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderContent() {
+            return sections.map(section => `
+                <div class="mb-3 border border-gray-200 rounded-xl overflow-hidden ${state.darkMode ? 'border-gray-700' : ''}">
+                    <button onclick="toggleSection('${section.id}')" 
+                        class="w-full p-4 flex items-center justify-between ${state.darkMode ? 'bg-gray-800 hover:bg-gray-700' : 'bg-gray-50 hover:bg-gray-100'} transition">
+                        <div class="flex items-center gap-3">
+                            <span class="text-2xl">${section.icon}</span>
+                            <span class="font-medium text-left ${state.darkMode ? 'text-gray-200' : 'text-gray-800'}">${section.title}</span>
+                        </div>
+                        <span class="text-gray-400">${state.expandedSections.includes(section.id) ? '▼' : '▶'}</span>
+                    </button>
+                    <div class="section-content ${state.expandedSections.includes(section.id) ? 'expanded' : ''}">
+                        <div class="p-4 border-t border-gray-200 ${state.darkMode ? 'border-gray-700 bg-gray-900' : 'bg-white'}">
+                            ${sectionContent[section.id]?.intro || ''}
+                            ${section.quiz ? renderQuiz(section) : ''}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderQuiz(section) {
+            if (!section.quiz) return '';
+
+            // Check if user has answered all questions
+            const allAnswered = section.quiz.every(q => state.quizAnswers[section.id + '-' + q.id] !== undefined);
+
+            return `
+                <div class="mt-6 space-y-4">
+                    <h4 class="font-bold text-indigo-700 ${state.darkMode ? 'text-indigo-300' : ''} flex items-center gap-2">
+                        📝 Quiz
+                    </h4>
+                    ${section.quiz.map((q, qIndex) => `
+                        <div class="${state.darkMode ? 'bg-gray-800' : 'bg-gray-50'} rounded-lg p-4">
+                            <p class="font-medium text-sm mb-3 ${state.darkMode ? 'text-gray-200' : 'text-gray-800'}">
+                                ${qIndex + 1}. ${q.question}
+                            </p>
+                            <div class="space-y-2">
+                                ${q.options.map((opt, i) => {
+                                    const isSelected = state.quizAnswers[section.id + '-' + q.id] === i;
+                                    const showResult = state.showQuizResults[section.id];
+                                    const isCorrect = i === q.correctAnswer;
+                                    
+                                    let classes = 'quiz-option w-full text-left p-3 rounded-lg border text-sm transition ';
+                                    if (!showResult) {
+                                        if (isSelected) classes += 'selected ';
+                                        else classes += `border-gray-200 hover:border-indigo-300 ${state.darkMode ? 'border-gray-700 hover:border-indigo-500' : ''}`;
+                                    } else {
+                                        if (isCorrect) classes += 'correct ';
+                                        else if (isSelected) classes += 'incorrect ';
+                                        else classes += `border-gray-200 opacity-50 ${state.darkMode ? 'border-gray-700' : ''}`;
+                                    }
+                                    
+                                    return `<button onclick="handleQuizAnswer('${section.id}', '${q.id}', ${i})" 
+                                        ${showResult ? 'disabled' : ''} class="${classes}">
+                                        <span class="font-medium">${String.fromCharCode(65 + i)}.</span> ${opt}
+                                    </button>`;
+                                }).join('')}
+                            </div>
+                            ${state.showQuizResults[section.id] ? `
+                                <p class="text-xs text-gray-600 ${state.darkMode ? 'text-gray-400' : ''} mt-3 p-2 ${state.darkMode ? 'bg-gray-900' : 'bg-white'} rounded italic">
+                                    💡 ${q.explanation}
+                                </p>
+                            ` : ''}
+                        </div>
+                    `).join('')}
+                    
+                    ${!state.showQuizResults[section.id] ? `
+                        <button onclick="checkQuiz('${section.id}')" 
+                            class="w-full bg-indigo-600 text-white py-3 rounded-lg font-medium hover:bg-indigo-700 transition ${!allAnswered ? 'opacity-50' : ''}">
+                            Vérifier mes réponses
+                        </button>
+                        ${!allAnswered ? `<p class="text-xs text-center text-gray-500 mt-1">Répondez à toutes les questions pour valider</p>` : ''}
+                    ` : `
+                        <div class="bg-green-50 border border-green-200 rounded-lg p-4 text-center ${state.darkMode ? 'bg-green-950 border-green-800' : ''}">
+                            <span class="text-green-700 ${state.darkMode ? 'text-green-300' : ''} font-bold text-lg">
+                                ${state.showQuizResults[section.id].correct}/${section.quiz.length}
+                            </span>
+                            <span class="text-green-600 ${state.darkMode ? 'text-green-400' : ''} text-sm ml-2">
+                                réponses correctes
+                            </span>
+                        </div>
+                    `}
+                </div>
+            `;
+        }
+
+        function renderChecklist() {
+            return `
+                <div class="space-y-3">
+                    <h3 class="font-bold text-lg mb-4 ${state.darkMode ? 'text-gray-200' : 'text-gray-800'}">
+                        ✅ Checklist de révision
+                    </h3>
+                    ${checklistItems.map((item, i) => `
+                        <button onclick="toggleChecklistItem(\`${item.replace(/`/g, '\\`').replace(/'/g, "\\'")}\`)" 
+                            class="checklist-item w-full text-left p-4 rounded-xl border transition flex items-start gap-3
+                                ${state.checklist.includes(item) 
+                                    ? `bg-green-50 border-green-200 ${state.darkMode ? 'bg-green-950 border-green-800' : ''}` 
+                                    : `${state.darkMode ? 'bg-gray-800 border-gray-700 hover:bg-gray-750' : 'bg-white border-gray-200 hover:bg-gray-50'}`}">
+                            <span class="w-6 h-6 rounded-full border-2 flex items-center justify-center flex-shrink-0 transition
+                                ${state.checklist.includes(item) 
+                                    ? 'bg-green-500 border-green-500 text-white' 
+                                    : `border-gray-300 ${state.darkMode ? 'border-gray-600' : ''}`}">
+                                ${state.checklist.includes(item) ? '✓' : ''}
+                            </span>
+                            <span class="text-sm ${state.checklist.includes(item) ? 'text-green-700 ' + (state.darkMode ? 'text-green-300' : '') : '' + (state.darkMode ? 'text-gray-300' : 'text-gray-700')}">
+                                ${item}
+                            </span>
+                        </button>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function renderStats() {
+            const progressPercentage = Math.round((state.checklist.length / checklistItems.length) * 100);
+            const totalQuestions = sections.reduce((acc, s) => acc + (s.quiz?.length || 0), 0);
+            const totalCorrect = Object.values(state.quizScores).reduce((acc, r) => acc + r.correct, 0);
+            const completedQuizzes = Object.keys(state.quizScores).length;
+
+            let message = '';
+            if (progressPercentage < 50) message = 'Continuez vos révisions ! 💪';
+            else if (progressPercentage < 80) message = 'Bien joué, vous y êtes presque ! 🎯';
+            else message = 'Excellent travail ! 🏆';
+
+            return `
+                <div class="space-y-4">
+                    <h3 class="font-bold text-lg mb-4 ${state.darkMode ? 'text-gray-200' : 'text-gray-800'}">
+                        📊 Vos statistiques
+                    </h3>
+                    
+                    <!-- Progress -->
+                    <div class="bg-gradient-to-r from-indigo-50 to-purple-50 rounded-xl p-5 ${state.darkMode ? 'from-indigo-950 to-purple-950' : ''}">
+                        <h4 class="font-medium text-indigo-700 ${state.darkMode ? 'text-indigo-300' : ''} mb-3">Progression globale</h4>
+                        <div class="flex items-center gap-4">
+                            <div class="w-24 h-24 rounded-full border-4 border-indigo-200 ${state.darkMode ? 'border-indigo-800' : ''} flex items-center justify-center relative">
+                                <svg class="absolute inset-0 w-full h-full -rotate-90">
+                                    <circle cx="48" cy="48" r="44" fill="none" stroke="currentColor" stroke-width="4" class="${state.darkMode ? 'text-indigo-800' : 'text-indigo-200'}"></circle>
+                                    <circle cx="48" cy="48" r="44" fill="none" stroke="currentColor" stroke-width="4" strokeDasharray="${2 * Math.PI * 44 * progressPercentage / 100} ${2 * Math.PI * 44}" class="text-indigo-600 ${state.darkMode ? 'text-indigo-400' : ''}"></circle>
+                                </svg>
+                                <span class="text-2xl font-bold text-indigo-600 ${state.darkMode ? 'text-indigo-400' : ''}">${progressPercentage}%</span>
+                            </div>
+                            <div class="text-sm ${state.darkMode ? 'text-gray-400' : 'text-gray-600'}">
+                                <p class="font-medium ${state.darkMode ? 'text-gray-200' : 'text-gray-800'}">${state.checklist.length} compétences sur ${checklistItems.length}</p>
+                                <p class="text-xs mt-1">${message}</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Quiz stats -->
+                    <div class="bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl p-5 ${state.darkMode ? 'from-green-950 to-emerald-950' : ''}">
+                        <h4 class="font-medium text-green-700 ${state.darkMode ? 'text-green-300' : ''} mb-3">Quiz</h4>
+                        <div class="flex items-center gap-4">
+                            <div class="w-24 h-24 rounded-full border-4 border-green-200 ${state.darkMode ? 'border-green-800' : ''} flex items-center justify-center">
+                                <span class="text-xl font-bold text-green-600 ${state.darkMode ? 'text-green-400' : ''}">
+                                    ${totalCorrect}/${totalQuestions}
+                                </span>
+                            </div>
+                            <div class="text-sm ${state.darkMode ? 'text-gray-400' : 'text-gray-600'}">
+                                <p class="font-medium ${state.darkMode ? 'text-gray-200' : 'text-gray-800'}">Réponses correctes</p>
+                                <p class="text-xs mt-1">${completedQuizzes} quiz complétés</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Reset -->
+                    <button onclick="resetProgress()" 
+                        class="w-full bg-red-50 text-red-600 py-3 rounded-lg text-sm hover:bg-red-100 transition border border-red-200 ${state.darkMode ? 'bg-red-950 text-red-400 border-red-800 hover:bg-red-900' : ''}">
+                        🔄 Réinitialiser ma progression
+                    </button>
+                </div>
+            `;
+        }
+
+        // Initial render
+        render();
+    </script>
+</body>
+</html>
